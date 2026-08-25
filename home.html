@@ -1,0 +1,2581 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>MY WIFI | Kết nối mọi hành trình</title>
+
+  <meta
+    name="description"
+    content="MY WIFI - Cửa hàng SIM du lịch, SIM data và giải pháp kết nối Internet trong nước và quốc tế."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+
+    :root {
+      --bg: #050b14;
+      --bg2: #081321;
+      --card: rgba(255,255,255,.055);
+      --card-hover: rgba(255,255,255,.09);
+
+      --white: #ffffff;
+      --text: #dce7f5;
+      --muted: #8393a8;
+
+      --blue: #00c6ff;
+      --cyan: #00f5d4;
+      --purple: #725cff;
+
+      --gradient:
+        linear-gradient(
+          120deg,
+          #725cff,
+          #00c6ff,
+          #00f5d4
+        );
+
+      --border: rgba(255,255,255,.10);
+    }
+
+
+    /* =========================
+       RESET
+    ========================= */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Be Vietnam Pro", sans-serif;
+      background:
+        radial-gradient(
+          circle at 15% 10%,
+          rgba(114,92,255,.15),
+          transparent 30%
+        ),
+        radial-gradient(
+          circle at 85% 20%,
+          rgba(0,198,255,.10),
+          transparent 30%
+        ),
+        var(--bg);
+
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+
+    /* =========================
+       HEADER
+    ========================= */
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 999;
+
+      background: rgba(5,11,20,.72);
+      backdrop-filter: blur(20px);
+
+      border-bottom:
+        1px solid rgba(255,255,255,.07);
+    }
+
+    .navbar {
+      max-width: 1200px;
+      height: 78px;
+
+      margin: auto;
+      padding: 0 25px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+
+    /* LOGO */
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-symbol {
+      width: 43px;
+      height: 43px;
+
+      border-radius: 13px;
+
+      display: grid;
+      place-items: center;
+
+      background: var(--gradient);
+
+      font-size: 21px;
+
+      box-shadow:
+        0 10px 30px rgba(0,198,255,.25);
+    }
+
+    .logo-text {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -.7px;
+    }
+
+    .logo-sub {
+      display: block;
+
+      font-size: 8px;
+      letter-spacing: 2px;
+
+      color: var(--cyan);
+
+      margin-top: -3px;
+    }
+
+
+    /* MENU */
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+
+      font-size: 13px;
+      font-weight: 600;
+
+      color: #b7c5d6;
+    }
+
+    .menu a {
+      transition: .3s;
+    }
+
+    .menu a:hover {
+      color: var(--cyan);
+    }
+
+    .menu-contact {
+      padding: 11px 18px;
+
+      border-radius: 50px;
+
+      background: var(--gradient);
+
+      color: white !important;
+
+      box-shadow:
+        0 8px 25px rgba(0,198,255,.18);
+    }
+
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+      min-height: 100vh;
+
+      max-width: 1200px;
+      margin: auto;
+
+      padding:
+        150px 25px
+        80px;
+
+      display: grid;
+
+      grid-template-columns:
+        1.05fr
+        .95fr;
+
+      align-items: center;
+
+      gap: 60px;
+    }
+
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+
+      padding: 8px 14px;
+
+      border-radius: 50px;
+
+      border:
+        1px solid rgba(0,245,212,.2);
+
+      background:
+        rgba(0,245,212,.06);
+
+      color: var(--cyan);
+
+      font-size: 11px;
+      font-weight: 700;
+
+      margin-bottom: 22px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+
+      background: var(--cyan);
+
+      box-shadow:
+        0 0 15px var(--cyan);
+
+      animation:
+        pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+
+      50% {
+        transform: scale(.6);
+        opacity: .4;
+      }
+
+    }
+
+
+    .hero h1 {
+      font-size:
+        clamp(
+          45px,
+          6vw,
+          75px
+        );
+
+      line-height: 1.02;
+
+      letter-spacing: -4px;
+
+      margin-bottom: 25px;
+    }
+
+    .gradient {
+      background:
+        linear-gradient(
+          90deg,
+          #fff,
+          #00f5d4,
+          #00c6ff,
+          #8f7cff
+        );
+
+      background-size: 250%;
+
+      -webkit-background-clip: text;
+      background-clip: text;
+
+      color: transparent;
+
+      animation:
+        gradientMove 6s linear infinite;
+    }
+
+    @keyframes gradientMove {
+
+      to {
+        background-position: 250%;
+      }
+
+    }
+
+
+    .hero-description {
+      max-width: 610px;
+
+      color: var(--muted);
+
+      font-size: 16px;
+
+      margin-bottom: 32px;
+    }
+
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      gap: 8px;
+
+      padding: 14px 21px;
+
+      border-radius: 14px;
+
+      font-size: 13px;
+      font-weight: 700;
+
+      transition: .3s;
+    }
+
+    .button-primary {
+      background: var(--gradient);
+
+      box-shadow:
+        0 15px 40px
+        rgba(0,198,255,.18);
+    }
+
+    .button-secondary {
+      border:
+        1px solid var(--border);
+
+      background:
+        rgba(255,255,255,.04);
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+    }
+
+
+    /* =========================
+       HERO VISUAL
+    ========================= */
+
+    .hero-visual {
+      position: relative;
+
+      height: 520px;
+
+      display: grid;
+      place-items: center;
+    }
+
+    .glow {
+      position: absolute;
+
+      width: 360px;
+      height: 360px;
+
+      border-radius: 50%;
+
+      background:
+        radial-gradient(
+          circle,
+          rgba(0,198,255,.25),
+          rgba(114,92,255,.12),
+          transparent 70%
+        );
+
+      filter: blur(15px);
+
+      animation:
+        glowFloat 5s ease-in-out infinite;
+    }
+
+    @keyframes glowFloat {
+
+      50% {
+        transform:
+          scale(1.08)
+          translateY(-15px);
+      }
+
+    }
+
+
+    /* SIM */
+
+    .sim {
+      position: relative;
+
+      width: 335px;
+      height: 205px;
+
+      padding: 25px;
+
+      border-radius: 26px;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(255,255,255,.18),
+          rgba(255,255,255,.035)
+        );
+
+      border:
+        1px solid rgba(255,255,255,.25);
+
+      backdrop-filter: blur(20px);
+
+      transform:
+        rotate(-9deg);
+
+      box-shadow:
+        0 40px 80px
+        rgba(0,0,0,.4);
+
+      animation:
+        simFloat 5s ease-in-out infinite;
+    }
+
+    @keyframes simFloat {
+
+      50% {
+        transform:
+          rotate(-5deg)
+          translateY(-13px);
+      }
+
+    }
+
+    .sim-chip {
+      width: 48px;
+      height: 36px;
+
+      border-radius: 8px;
+
+      background:
+        linear-gradient(
+          135deg,
+          #ffe082,
+          #f8a65b
+        );
+
+      margin-bottom: 40px;
+    }
+
+    .sim-wifi {
+      position: absolute;
+
+      top: 20px;
+      right: 22px;
+
+      font-size: 30px;
+    }
+
+    .sim-name {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .sim-number {
+      color: #9fb0c5;
+
+      font-size: 10px;
+
+      letter-spacing: 3px;
+    }
+
+    .sim-type {
+      position: absolute;
+
+      right: 23px;
+      bottom: 20px;
+
+      color: var(--cyan);
+
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+
+    .floating-card {
+      position: absolute;
+
+      padding: 14px 17px;
+
+      border:
+        1px solid var(--border);
+
+      background:
+        rgba(7,17,30,.75);
+
+      backdrop-filter: blur(15px);
+
+      border-radius: 15px;
+
+      box-shadow:
+        0 20px 40px
+        rgba(0,0,0,.25);
+
+      font-size: 10px;
+    }
+
+    .floating-card strong {
+      display: block;
+
+      font-size: 18px;
+
+      color: var(--cyan);
+    }
+
+    .float-1 {
+      top: 70px;
+      right: -5px;
+    }
+
+    .float-2 {
+      left: -10px;
+      bottom: 80px;
+    }
+
+
+    /* =========================
+       INTRO
+    ========================= */
+
+    .container {
+      max-width: 1200px;
+
+      margin: auto;
+
+      padding:
+        100px 25px;
+    }
+
+
+    .section-heading {
+      text-align: center;
+
+      max-width: 700px;
+
+      margin:
+        0 auto
+        55px;
+    }
+
+    .eyebrow {
+      color: var(--cyan);
+
+      font-size: 11px;
+
+      font-weight: 800;
+
+      letter-spacing: 3px;
+
+      text-transform: uppercase;
+
+      margin-bottom: 10px;
+    }
+
+    .section-heading h2 {
+      font-size:
+        clamp(
+          30px,
+          5vw,
+          48px
+        );
+
+      letter-spacing: -2px;
+
+      line-height: 1.1;
+
+      margin-bottom: 14px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+
+      font-size: 14px;
+    }
+
+
+    /* =========================
+       ABOUT MY WIFI
+    ========================= */
+
+    .about {
+      display: grid;
+
+      grid-template-columns:
+        1fr
+        1fr;
+
+      gap: 25px;
+    }
+
+    .about-card {
+      padding: 35px;
+
+      border:
+        1px solid var(--border);
+
+      border-radius: 25px;
+
+      background:
+        var(--card);
+
+      transition: .35s;
+    }
+
+    .about-card:hover {
+      transform: translateY(-5px);
+
+      background:
+        var(--card-hover);
+    }
+
+    .about-card h3 {
+      font-size: 23px;
+
+      margin-bottom: 13px;
+    }
+
+    .about-card p {
+      color: var(--muted);
+
+      font-size: 13px;
+    }
+
+    .about-icon {
+      width: 52px;
+      height: 52px;
+
+      display: grid;
+      place-items: center;
+
+      border-radius: 15px;
+
+      background:
+        rgba(0,198,255,.08);
+
+      color: var(--cyan);
+
+      font-size: 23px;
+
+      margin-bottom: 22px;
+    }
+
+
+    /* =========================
+       PRODUCTS
+    ========================= */
+
+    .search {
+      max-width: 500px;
+
+      margin:
+        0 auto
+        35px;
+
+      position: relative;
+    }
+
+    .search input {
+      width: 100%;
+
+      padding:
+        16px
+        20px
+        16px
+        48px;
+
+      border-radius: 15px;
+
+      border:
+        1px solid var(--border);
+
+      background:
+        rgba(255,255,255,.045);
+
+      color: white;
+
+      outline: none;
+
+      font-family: inherit;
+    }
+
+    .search span {
+      position: absolute;
+
+      left: 18px;
+      top: 14px;
+
+      font-size: 18px;
+    }
+
+
+    .products {
+      display: grid;
+
+      grid-template-columns:
+        repeat(4,1fr);
+
+      gap: 17px;
+    }
+
+    .product {
+      position: relative;
+
+      padding: 24px;
+
+      min-height: 185px;
+
+      border-radius: 21px;
+
+      background:
+        var(--card);
+
+      border:
+        1px solid var(--border);
+
+      overflow: hidden;
+
+      transition:
+        transform .35s,
+        border .35s,
+        background .35s;
+    }
+
+    .product:hover {
+      transform: translateY(-7px);
+
+      border-color:
+        rgba(0,245,212,.35);
+
+      background:
+        var(--card-hover);
+    }
+
+    .product-icon {
+      width: 45px;
+      height: 45px;
+
+      display: grid;
+      place-items: center;
+
+      border-radius: 13px;
+
+      background:
+        rgba(0,198,255,.08);
+
+      font-size: 19px;
+
+      margin-bottom: 19px;
+    }
+
+    .product h3 {
+      font-size: 16px;
+
+      margin-bottom: 5px;
+    }
+
+    .product p {
+      color: var(--muted);
+
+      font-size: 11px;
+    }
+
+    /* GIÁ SIM - THÊM MỚI */
+
+    .product-price {
+      margin-top: 10px;
+
+      color: var(--cyan);
+
+      font-size: 15px;
+
+      font-weight: 800;
+
+      line-height: 1.35;
+    }
+
+    .product-price span {
+      display: block;
+
+      margin-top: 3px;
+
+      color: var(--muted);
+
+      font-size: 9px;
+
+      font-weight: 500;
+
+      line-height: 1.4;
+    }
+
+    .product-tag {
+      position: absolute;
+
+      right: 15px;
+      bottom: 15px;
+
+      padding:
+        4px
+        8px;
+
+      border-radius: 30px;
+
+      color: var(--cyan);
+
+      background:
+        rgba(0,245,212,.07);
+
+      border:
+        1px solid rgba(0,245,212,.15);
+
+      font-size: 9px;
+
+      font-weight: 700;
+    }
+
+
+    /* =========================
+       CATEGORIES
+    ========================= */
+
+    .categories {
+      display: grid;
+
+      grid-template-columns:
+        repeat(3,1fr);
+
+      gap: 18px;
+    }
+
+    .category {
+      position: relative;
+
+      min-height: 240px;
+
+      padding: 30px;
+
+      border-radius: 25px;
+
+      overflow: hidden;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(114,92,255,.16),
+          rgba(0,198,255,.05)
+        );
+
+      border:
+        1px solid var(--border);
+    }
+
+    .category:nth-child(2) {
+      background:
+        linear-gradient(
+          145deg,
+          rgba(0,198,255,.15),
+          rgba(0,245,212,.04)
+        );
+    }
+
+    .category:nth-child(3) {
+      background:
+        linear-gradient(
+          145deg,
+          rgba(0,245,212,.12),
+          rgba(114,92,255,.05)
+        );
+    }
+
+    .category-number {
+      font-size: 60px;
+
+      font-weight: 900;
+
+      color:
+        rgba(255,255,255,.05);
+
+      position: absolute;
+
+      right: 20px;
+      top: 0;
+    }
+
+    .category h3 {
+      font-size: 21px;
+
+      margin:
+        45px 0
+        10px;
+    }
+
+    .category p {
+      color: var(--muted);
+
+      font-size: 12px;
+    }
+
+
+    /* =========================
+       WHY MY WIFI
+    ========================= */
+
+    .why {
+      display: grid;
+
+      grid-template-columns:
+        .85fr
+        1.15fr;
+
+      gap: 70px;
+
+      align-items: center;
+    }
+
+    .why h2 {
+      font-size:
+        clamp(
+          35px,
+          5vw,
+          52px
+        );
+
+      line-height: 1.05;
+
+      letter-spacing: -3px;
+
+      margin-bottom: 20px;
+    }
+
+    .why-description {
+      color: var(--muted);
+
+      font-size: 13px;
+
+      margin-bottom: 25px;
+    }
+
+    .features {
+      display: grid;
+
+      grid-template-columns:
+        repeat(2,1fr);
+
+      gap: 15px;
+    }
+
+    .feature {
+      padding: 23px;
+
+      border:
+        1px solid var(--border);
+
+      border-radius: 19px;
+
+      background:
+        rgba(255,255,255,.035);
+    }
+
+    .feature-icon {
+      font-size: 22px;
+
+      margin-bottom: 10px;
+    }
+
+    .feature h3 {
+      font-size: 14px;
+
+      margin-bottom: 4px;
+    }
+
+    .feature p {
+      color: var(--muted);
+
+      font-size: 10px;
+    }
+
+
+    /* =========================
+       PROCESS
+    ========================= */
+
+    .process {
+      display: grid;
+
+      grid-template-columns:
+        repeat(4,1fr);
+
+      gap: 15px;
+    }
+
+    .step {
+      text-align: center;
+
+      padding: 25px 18px;
+
+      border:
+        1px solid var(--border);
+
+      border-radius: 20px;
+
+      background:
+        rgba(255,255,255,.035);
+    }
+
+    .step-number {
+      width: 45px;
+      height: 45px;
+
+      margin:
+        0 auto
+        15px;
+
+      display: grid;
+      place-items: center;
+
+      border-radius: 50%;
+
+      background: var(--gradient);
+
+      font-size: 13px;
+
+      font-weight: 900;
+    }
+
+    .step h3 {
+      font-size: 14px;
+
+      margin-bottom: 5px;
+    }
+
+    .step p {
+      color: var(--muted);
+
+      font-size: 10px;
+    }
+
+
+    /* =========================
+       CONTACT
+    ========================= */
+
+    .contact-box {
+      position: relative;
+
+      padding:
+        80px 30px;
+
+      text-align: center;
+
+      overflow: hidden;
+
+      border-radius: 35px;
+
+      background:
+        linear-gradient(
+          135deg,
+          rgba(114,92,255,.24),
+          rgba(0,198,255,.13)
+        );
+
+      border:
+        1px solid var(--border);
+    }
+
+    .contact-box::before {
+      content: "";
+
+      position: absolute;
+
+      width: 300px;
+      height: 300px;
+
+      border-radius: 50%;
+
+      background:
+        rgba(0,245,212,.10);
+
+      filter: blur(30px);
+
+      left: -120px;
+      top: -150px;
+    }
+
+    .contact-content {
+      position: relative;
+
+      z-index: 2;
+    }
+
+    .contact-box h2 {
+      font-size:
+        clamp(
+          30px,
+          5vw,
+          50px
+        );
+
+      line-height: 1.1;
+
+      margin-bottom: 13px;
+    }
+
+    .contact-box p {
+      color: #b9c7d8;
+
+      font-size: 13px;
+
+      margin-bottom: 25px;
+    }
+
+    .contact-buttons {
+      display: flex;
+
+      justify-content: center;
+
+      flex-wrap: wrap;
+
+      gap: 12px;
+    }
+
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      margin-top: 80px;
+
+      padding:
+        45px 25px
+        25px;
+
+      border-top:
+        1px solid var(--border);
+
+      background:
+        rgba(0,0,0,.15);
+    }
+
+    .footer {
+      max-width: 1200px;
+
+      margin: auto;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      gap: 30px;
+    }
+
+    .footer-description {
+      max-width: 350px;
+
+      color: var(--muted);
+
+      font-size: 11px;
+
+      margin-top: 12px;
+    }
+
+    .footer-menu {
+      display: flex;
+
+      gap: 25px;
+
+      color: var(--muted);
+
+      font-size: 11px;
+    }
+
+    .footer-menu a:hover {
+      color: var(--cyan);
+    }
+
+    .copyright {
+      max-width: 1200px;
+
+      margin:
+        30px auto
+        0;
+
+      padding-top: 18px;
+
+      border-top:
+        1px solid rgba(255,255,255,.06);
+
+      text-align: center;
+
+      color: #536274;
+
+      font-size: 9px;
+    }
+
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
+    @media(max-width: 950px) {
+
+      .menu {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+
+        text-align: center;
+      }
+
+      .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .products {
+        grid-template-columns:
+          repeat(2,1fr);
+      }
+
+      .why {
+        grid-template-columns: 1fr;
+      }
+
+      .process {
+        grid-template-columns:
+          repeat(2,1fr);
+      }
+
+    }
+
+
+    @media(max-width: 600px) {
+
+      .hero {
+        padding-top: 125px;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .hero-visual {
+        height: 400px;
+      }
+
+      .sim {
+        width: 285px;
+        height: 175px;
+      }
+
+      .glow {
+        width: 280px;
+        height: 280px;
+      }
+
+      .float-1 {
+        right: -5px;
+      }
+
+      .float-2 {
+        left: -5px;
+      }
+
+      .about,
+      .categories,
+      .products,
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .process {
+        grid-template-columns: 1fr;
+      }
+
+      .footer {
+        flex-direction: column;
+      }
+
+      .footer-menu {
+        flex-wrap: wrap;
+      }
+
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header>
+
+  <nav class="navbar">
+
+    <a href="#home" class="logo">
+
+      <div class="logo-symbol">
+        📡
+      </div>
+
+      <div>
+        <div class="logo-text">
+          MY WIFI
+        </div>
+
+        <span class="logo-sub">
+          CONNECT • TRAVEL • FREEDOM
+        </span>
+      </div>
+
+    </a>
+
+
+    <div class="menu">
+
+      <a href="#home">
+        Trang chủ
+      </a>
+
+      <a href="#about">
+        Về MY WIFI
+      </a>
+
+      <a href="#sim">
+        Sản phẩm
+      </a>
+
+      <a href="#contact" class="menu-contact">
+        Liên hệ
+      </a>
+
+    </div>
+
+  </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<main id="home">
+
+  <section class="hero">
+
+    <div>
+
+      <div class="hero-badge">
+
+        <span class="live-dot"></span>
+
+        MY WIFI • YOUR CONNECTION PARTNER
+
+      </div>
+
+
+      <h1>
+
+        Kết nối
+        <span class="gradient">
+          mọi hành trình.
+        </span>
+
+      </h1>
+
+
+      <p class="hero-description">
+
+        MY WIFI là cửa hàng chuyên cung cấp SIM,
+        SIM data và các giải pháp kết nối Internet
+        dành cho khách hàng trong nước và quốc tế.
+
+        Từ một chuyến du lịch ngắn ngày đến những
+        hành trình dài, MY WIFI giúp bạn luôn
+        sẵn sàng kết nối.
+
+      </p>
+
+
+      <div class="hero-buttons">
+
+        <a
+          href="#sim"
+          class="button button-primary"
+        >
+          📡 Khám phá SIM
+        </a>
+
+
+        <a
+          href="#about"
+          class="button button-secondary"
+        >
+          ✦ Tìm hiểu MY WIFI
+        </a>
+
+      </div>
+
+    </div>
+
+
+
+    <div class="hero-visual">
+
+      <div class="glow"></div>
+
+
+      <div class="sim">
+
+        <div class="sim-wifi">
+          ◉
+        </div>
+
+        <div class="sim-chip"></div>
+
+        <div class="sim-name">
+          MY WIFI
+        </div>
+
+        <div class="sim-number">
+          CONNECT • ANYWHERE
+        </div>
+
+        <div class="sim-type">
+          4G / 5G DATA
+        </div>
+
+      </div>
+
+
+      <div class="floating-card float-1">
+
+        <strong>
+          4G / 5G
+        </strong>
+
+        Kết nối tốc độ cao
+
+      </div>
+
+
+      <div class="floating-card float-2">
+
+        <strong>
+          🌏 GLOBAL
+        </strong>
+
+        Đồng hành mọi hành trình
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+<!-- =====================================================
+     ABOUT
+===================================================== -->
+
+<section class="container" id="about">
+
+  <div class="section-heading">
+
+    <div class="eyebrow">
+      ABOUT MY WIFI
+    </div>
+
+    <h2>
+      MY WIFI là ai?
+    </h2>
+
+    <p>
+      Không chỉ là nơi cung cấp SIM,
+      MY WIFI hướng đến việc trở thành
+      người bạn đồng hành đáng tin cậy
+      trong mọi hành trình kết nối.
+    </p>
+
+  </div>
+
+
+  <div class="about">
+
+    <div class="about-card">
+
+      <div class="about-icon">
+        📡
+      </div>
+
+      <h3>
+        Kết nối đơn giản hơn
+      </h3>
+
+      <p>
+
+        MY WIFI cung cấp nhiều lựa chọn SIM
+        và gói data nhằm giúp khách hàng
+        dễ dàng lựa chọn giải pháp phù hợp
+        với nhu cầu sử dụng.
+
+        <br><br>
+
+        Dù bạn cần Internet cho công việc,
+        cuộc sống hằng ngày hay những chuyến
+        du lịch nước ngoài, MY WIFI luôn hướng
+        đến trải nghiệm nhanh chóng và thuận tiện.
+
+      </p>
+
+    </div>
+
+
+    <div class="about-card">
+
+      <div class="about-icon">
+        🌏
+      </div>
+
+      <h3>
+        Kết nối không biên giới
+      </h3>
+
+      <p>
+
+        Từ các nhà mạng Việt Nam đến những
+        dòng SIM quốc tế, MY WIFI mang đến
+        nhiều lựa chọn cho những khách hàng
+        thường xuyên di chuyển.
+
+        <br><br>
+
+        Viettel, MobiFone, Vina, SIM Thái Lan,
+        Cmlink, Vnsky, T-Mobile và nhiều
+        lựa chọn khác.
+
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CATEGORY
+===================================================== -->
+
+<section class="container">
+
+  <div class="section-heading">
+
+    <div class="eyebrow">
+      OUR SERVICES
+    </div>
+
+    <h2>
+      Giải pháp cho mọi nhu cầu
+    </h2>
+
+    <p>
+      MY WIFI tập trung vào những sản phẩm
+      giúp khách hàng duy trì kết nối
+      một cách thuận tiện nhất.
+    </p>
+
+  </div>
+
+
+  <div class="categories">
+
+
+    <div class="category">
+
+      <div class="category-number">
+        01
+      </div>
+
+      <h3>
+        🇻🇳 SIM Việt Nam
+      </h3>
+
+      <p>
+        Các dòng SIM và data phù hợp
+        cho nhu cầu sử dụng Internet
+        tại Việt Nam.
+      </p>
+
+    </div>
+
+
+    <div class="category">
+
+      <div class="category-number">
+        02
+      </div>
+
+      <h3>
+        ✈️ SIM du lịch
+      </h3>
+
+      <p>
+        Giải pháp kết nối dành cho
+        những chuyến đi quốc tế,
+        đặc biệt là nhu cầu sử dụng
+        data khi du lịch.
+      </p>
+
+    </div>
+
+
+    <div class="category">
+
+      <div class="category-number">
+        03
+      </div>
+
+      <h3>
+        🌎 SIM quốc tế
+      </h3>
+
+      <p>
+        Nhiều lựa chọn SIM quốc tế
+        dành cho khách hàng thường xuyên
+        di chuyển giữa các quốc gia.
+      </p>
+
+    </div>
+
+
+  </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PRODUCTS
+===================================================== -->
+
+<section class="container" id="sim">
+
+  <div class="section-heading">
+
+    <div class="eyebrow">
+      MY WIFI COLLECTION
+    </div>
+
+    <h2>
+      Các dòng SIM
+    </h2>
+
+    <p>
+      Khám phá những lựa chọn SIM hiện có
+      tại MY WIFI.
+    </p>
+
+  </div>
+
+
+  <div class="search">
+
+    <span>
+      🔎
+    </span>
+
+    <input
+      type="text"
+      id="search"
+      placeholder="Tìm SIM bạn đang quan tâm..."
+    >
+
+  </div>
+
+
+  <div class="products" id="products">
+
+
+    <!-- VIETTEL -->
+
+    <div class="product">
+
+      <div class="product-icon">
+        🇻🇳
+      </div>
+
+      <h3>
+        Viettel
+      </h3>
+
+      <p>
+        SIM di động và data
+        tốc độ cao.
+      </p>
+
+      <div class="product-price">
+        150K – 210K
+        <span>
+          7 ngày: 150K • 15 ngày: 180K • 30 ngày: 210K
+        </span>
+      </div>
+
+      <span class="product-tag">
+        VIETNAM
+      </span>
+
+    </div>
+
+
+    <!-- MOBIFONE -->
+
+    <div class="product">
+
+      <div class="product-icon">
+        📶
+      </div>
+
+      <h3>
+        MobiFone
+      </h3>
+
+      <p>
+        Lựa chọn kết nối
+        linh hoạt.
+      </p>
+
+      <div class="product-price">
+        80K – 200K
+        <span>
+          7 ngày: 80K • 15 ngày: 150K • 30 ngày: 200K
+        </span>
+      </div>
+
+      <span class="product-tag">
+        DATA
+      </span>
+
+    </div>
+
+
+    <!-- VINA -->
+
+    <div class="product">
+
+      <div class="product-icon">
+        🔵
+      </div>
+
+      <h3>
+        Vina
+      </h3>
+
+      <p>
+        Kết nối ổn định
+        cho nhu cầu sử dụng.
+      </p>
+
+      <div class="product-price">
+        100K – 210K
+        <span>
+          7 ngày: 100K • 15 ngày: 170K • 30 ngày: 210K
+        </span>
+      </div>
+
+      <span class="product-tag">
+        4G / 5G
+      </span>
+
+    </div>
+
+
+    <!-- LOCAL -->
+
+    <div class="product">
+
+      <div class="product-icon">
+        💠
+      </div>
+
+      <h3>
+        Local
+      </h3>
+
+      <p>
+        SIM local tiện lợi
+        cho khách hàng.
+      </p>
+
+      <div class="product-price">
+        Liên hệ
+      </div>
+
+      <span class="product-tag">
+        LOCAL
+      </span>
+
+    </div>
+
+
+    <!-- SM65 -->
+
+    <div class="product">
+
+      <div class="product-icon">
+        ⚡
+      </div>
+
+      <h3>
+        SM65
+      </h3>
+
+      <p>
+        Gói data phù hợp
+        cho nhu cầu di chuyển.
+      </p>
+
+      <div class="product-price">
+        Liên hệ
+      </div>
+
+      <span class="product-tag">
+        SMART
+      </span>
+
+    </div>
+
+
+    <!-- MS90 -->
+
+    <div class="product">
+
+      <div class="product-icon">
+        🚀
+      </div>
+
+      <h3>
+        MS90
+      </h3>
+
+      <p>
+        Lựa chọn data
+        cho người dùng thường xuyên.
+      </p>
+
+      <div class="product-price">
+        Liên hệ
+      </div>
+
+      <span class="product-tag">
+        POPULAR
+      </span>
+
+    </div>
+
+
+    <!-- SIM THÁI 15GB -->
+
+    <div class="product">
+
+      <div class="product-icon">
+        🇹🇭
+      </div>
+
+      <h3>
+        SIM Thái 15GB
+      </h3>
+
+      <p>
+        15GB data • 7 ngày.
+      </p>
+
+      <div class="product-price">
+        Liên hệ
+      </div>
+
+      <span class="product-tag">
+        7 DAYS
+      </span>
+
+    </div>
+
+
+    <!-- SIM THÁI 50GB -->
+
+    <div class="product">
+
+      <div class="product-icon">
+        🇹🇭
+      </div>
+
+      <h3>
+        SIM Thái 50GB
+      </h3>
+
+      <p>
+        50GB data • 10 ngày.
+      </p>
+
+      <div class="product-price">
+        Liên hệ
+      </div>
+
+      <span class="product-tag">
+        10 DAYS
+      </span>
+
+    </div>
+
+
+    <!-- CLINK -->
+
+    <div class="product">
+
+      <div class="product-icon">
+        🌐
+      </div>
+
+      <h3>
+        Cmlink
+      </h3>
+
+      <p>
+        Giải pháp data
+        cho du lịch quốc tế.
+      </p>
+
+      <div class="product-price">
+        Liên hệ
+      </div>
+
+      <span class="product-tag">
+        GLOBAL
+      </span>
+
+    </div>
+
+
+    <!-- VNSKY -->
+
+    <div class="product">
+
+      <div class="product-icon">
+        ✈️
+      </div>
+
+      <h3>
+        Vnsky
+      </h3>
+
+      <p>
+        Kết nối tiện lợi
+        cho hành trình.
+      </p>
+
+      <div class="product-price">
+        Liên hệ
+      </div>
+
+      <span class="product-tag">
+        TRAVEL
+      </span>
+
+    </div>
+
+
+    <!-- TW XANH -->
+
+    <div class="product">
+
+      <div class="product-icon">
+        🟢
+      </div>
+
+      <h3>
+        TW Xanh
+      </h3>
+
+      <p>
+        Giải pháp SIM data
+        linh hoạt.
+      </p>
+
+      <div class="product-price">
+        Liên hệ
+      </div>
+
+      <span class="product-tag">
+        DATA
+      </span>
+
+    </div>
+
+
+    <!-- T-MOBILE -->
+
+    <div class="product">
+
+      <div class="product-icon">
+        🇺🇸
+      </div>
+
+      <h3>
+        T-Mobile
+      </h3>
+
+      <p>
+        Kết nối dành cho
+        thị trường Mỹ.
+      </p>
+
+      <div class="product-price">
+        Liên hệ
+      </div>
+
+      <span class="product-tag">
+        USA
+      </span>
+
+    </div>
+
+
+  </div>
+
+
+  <!-- PHỤ PHÍ -->
+
+  <div style="
+    margin-top: 25px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+  ">
+    eSIM: <strong style="color: var(--cyan);">+25K/eSIM</strong>
+    &nbsp; • &nbsp;
+    Phí ship: <strong style="color: var(--cyan);">20K/đơn</strong>
+  </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     WHY MY WIFI
+===================================================== -->
+
+<section class="container">
+
+  <div class="why">
+
+
+    <div>
+
+      <div class="eyebrow">
+        WHY MY WIFI
+      </div>
+
+      <h2>
+        Chọn đúng SIM.
+        <span class="gradient">
+          Kết nối đúng nhu cầu.
+        </span>
+      </h2>
+
+      <p class="why-description">
+
+        MY WIFI luôn hướng đến trải nghiệm
+        rõ ràng, tiện lợi và phù hợp với từng
+        nhu cầu sử dụng của khách hàng.
+
+      </p>
+
+      <a
+        href="#contact"
+        class="button button-primary"
+      >
+        💬 Tư vấn cho tôi
+      </a>
+
+    </div>
+
+
+    <div class="features">
+
+
+      <div class="feature">
+
+        <div class="feature-icon">
+          ⚡
+        </div>
+
+        <h3>
+          Nhanh chóng
+        </h3>
+
+        <p>
+          Hỗ trợ lựa chọn SIM
+          theo nhu cầu.
+        </p>
+
+      </div>
+
+
+      <div class="feature">
+
+        <div class="feature-icon">
+          🌏
+        </div>
+
+        <h3>
+          Nhiều lựa chọn
+        </h3>
+
+        <p>
+          SIM Việt Nam và quốc tế
+          đa dạng.
+        </p>
+
+      </div>
+
+
+      <div class="feature">
+
+        <div class="feature-icon">
+          💎
+        </div>
+
+        <h3>
+          Chuyên nghiệp
+        </h3>
+
+        <p>
+          Tập trung vào trải nghiệm
+          của khách hàng.
+        </p>
+
+      </div>
+
+
+      <div class="feature">
+
+        <div class="feature-icon">
+          💬
+        </div>
+
+        <h3>
+          Hỗ trợ tận tâm
+        </h3>
+
+        <p>
+          Sẵn sàng đồng hành
+          khi bạn cần.
+        </p>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PROCESS
+===================================================== -->
+
+<section class="container">
+
+  <div class="section-heading">
+
+    <div class="eyebrow">
+      SIMPLE PROCESS
+    </div>
+
+    <h2>
+      Mua SIM thật đơn giản
+    </h2>
+
+    <p>
+      Chỉ vài bước để tìm được
+      giải pháp kết nối phù hợp.
+    </p>
+
+  </div>
+
+
+  <div class="process">
+
+
+    <div class="step">
+
+      <div class="step-number">
+        01
+      </div>
+
+      <h3>
+        Chọn nhu cầu
+      </h3>
+
+      <p>
+        Cho chúng tôi biết
+        bạn cần SIM ở đâu.
+      </p>
+
+    </div>
+
+
+    <div class="step">
+
+      <div class="step-number">
+        02
+      </div>
+
+      <h3>
+        Chọn SIM
+      </h3>
+
+      <p>
+        MY WIFI tư vấn
+        lựa chọn phù hợp.
+      </p>
+
+    </div>
+
+
+    <div class="step">
+
+      <div class="step-number">
+        03
+      </div>
+
+      <h3>
+        Nhận SIM
+      </h3>
+
+      <p>
+        Hoàn tất thông tin
+        và nhận SIM.
+      </p>
+
+    </div>
+
+
+    <div class="step">
+
+      <div class="step-number">
+        04
+      </div>
+
+      <h3>
+        Kết nối
+      </h3>
+
+      <p>
+        Lắp SIM và bắt đầu
+        hành trình.
+      </p>
+
+    </div>
+
+
+  </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CONTACT
+===================================================== -->
+
+<section class="container" id="contact">
+
+  <div class="contact-box">
+
+    <div class="contact-content">
+
+      <div class="eyebrow">
+        LET'S CONNECT
+      </div>
+
+      <h2>
+        Bạn đã sẵn sàng
+        <span class="gradient">
+          kết nối?
+        </span>
+      </h2>
+
+      <p>
+        Chưa biết chọn SIM nào?
+        Hãy liên hệ MY WIFI để được tư vấn.
+      </p>
+
+
+      <div class="contact-buttons">
+
+        <!-- THAY LINK ZALO CỦA BẠN -->
+
+        <a
+          href="https://zalo.me/0948603246" target="_blank"
+          target="_blank"
+          class="button button-primary"
+        >
+          💬 Zalo MY WIFI
+        </a>
+
+
+        <!-- THAY LINK FACEBOOK CỦA BẠN -->
+
+        <a
+          href="https://facebook.com/"
+          target="_blank"
+          class="button button-secondary"
+        >
+          📘 Facebook
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+  <div class="footer">
+
+
+    <div>
+
+      <a href="#home" class="logo">
+
+        <div class="logo-symbol">
+          📡
+        </div>
+
+        <div>
+
+          <div class="logo-text">
+            MY WIFI
+          </div>
+
+          <span class="logo-sub">
+            CONNECT • TRAVEL • FREEDOM
+          </span>
+
+        </div>
+
+      </a>
+
+
+      <p class="footer-description">
+
+        MY WIFI — đồng hành cùng bạn
+        trên mọi hành trình kết nối,
+        trong nước và quốc tế.
+
+      </p>
+
+    </div>
+
+
+    <div class="footer-menu">
+
+      <a href="#home">
+        Trang chủ
+      </a>
+
+      <a href="#about">
+        Về MY WIFI
+      </a>
+
+      <a href="#sim">
+        SIM
+      </a>
+
+      <a href="#contact">
+        Liên hệ
+      </a>
+
+    </div>
+
+
+  </div>
+
+
+  <div class="copyright">
+
+    © 2026 MY WIFI. All Rights Reserved.
+
+  </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+  /* =========================
+     SEARCH SIM
+  ========================= */
+
+  const searchInput =
+    document.getElementById("search");
+
+  const products =
+    document.querySelectorAll(".product");
+
+
+  searchInput.addEventListener(
+    "input",
+    function () {
+
+      const keyword =
+        this.value
+          .toLowerCase()
+          .trim();
+
+
+      products.forEach(
+        product => {
+
+          const content =
+            product.innerText
+              .toLowerCase();
+
+
+          if (
+            content.includes(keyword)
+          ) {
+
+            product.style.display =
+              "block";
+
+          } else {
+
+            product.style.display =
+              "none";
+
+          }
+
+        }
+      );
+
+    }
+  );
+
+
+
+  /* =========================
+     SCROLL ANIMATION
+  ========================= */
+
+  const observer =
+    new IntersectionObserver(
+      entries => {
+
+        entries.forEach(
+          entry => {
+
+            if (
+              entry.isIntersecting
+            ) {
+
+              entry.target.style.opacity =
+                "1";
+
+              entry.target.style.transform =
+                "translateY(0)";
+
+            }
+
+          }
+        );
+
+      },
+      {
+        threshold: .12
+      }
+    );
+
+
+  document
+    .querySelectorAll(
+      ".about-card, .product, .category, .feature, .step"
+    )
+    .forEach(
+      element => {
+
+        element.style.opacity =
+          "0";
+
+        element.style.transform =
+          "translateY(25px)";
+
+        element.style.transition =
+          "opacity .7s ease, transform .7s ease";
+
+        observer.observe(element);
+
+      }
+    );
+
+
+</script>
+<head><meta name="google-site-verification" content="LUFlWIZBR7tiBx_ZUBgWEZASbGwbayhnrlrb6jyAMfk" /></head>
+</body>
+</html>
